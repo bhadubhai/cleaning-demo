@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sparkle Clean Pro | Premium Cleaning Services in Toronto & GTA</title>
+<meta name="description" content="Toronto's most trusted professional cleaning service. Eco-friendly, fully insured, 5-star rated. Get a free quote today."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Playfair Display"', 'serif'],
+        body: ['"DM Sans"', 'sans-serif'],
+        mono: ['"DM Mono"', 'monospace'],
+      },
+      colors: {
+        teal: {
+          50: '#f0fdfc', 100: '#ccfbf8', 200: '#99f6f0',
+          300: '#5eead4', 400: '#2dd4bf', 500: '#14b8a6',
+          600: '#0d9488', 700: '#0f766e', 800: '#115e59', 900: '#134e4a',
+        },
+        slate: {
+          850: '#172033',
+        }
+      },
+      animation: {
+        'float': 'float 6s ease-in-out infinite',
+        'float-delay': 'float 6s ease-in-out 2s infinite',
+        'pulse-slow': 'pulse 4s ease-in-out infinite',
+        'spin-slow': 'spin 20s linear infinite',
+        'slide-up': 'slideUp 0.6s ease-out forwards',
+        'fade-in': 'fadeIn 0.8s ease-out forwards',
+        'shimmer': 'shimmer 2s linear infinite',
+        'blob': 'blob 8s ease-in-out infinite',
+      },
+      keyframes: {
+        float: { '0%,100%': {transform:'translateY(0px)'}, '50%': {transform:'translateY(-20px)'} },
+        slideUp: { from: {opacity:'0',transform:'translateY(40px)'}, to: {opacity:'1',transform:'translateY(0)'} },
+        fadeIn: { from: {opacity:'0'}, to: {opacity:'1'} },
+        shimmer: { '0%': {backgroundPosition:'-200% 0'}, '100%': {backgroundPosition:'200% 0'} },
+        blob: { '0%,100%': {borderRadius:'60% 40% 30% 70%/60% 30% 70% 40%'}, '50%': {borderRadius:'30% 60% 70% 40%/50% 60% 30% 60%'} },
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --teal: #14b8a6;
+    --teal-dark: #0d9488;
+    --gold: #f59e0b;
+    --bg-light: #f8fafc;
+    --bg-dark: #0b1120;
+    --surface-dark: #111827;
+    --glass: rgba(255,255,255,0.07);
+    --glass-border: rgba(255,255,255,0.12);
+  }
+  * { box-sizing: border-box; }
+  html { font-family: 'DM Sans', sans-serif; }
+
+  /* LOADER */
+  #loader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: #0b1120;
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-ring {
+    width: 64px; height: 64px;
+    border: 3px solid rgba(20,184,166,0.2);
+    border-top-color: #14b8a6;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* GLASSMORPHISM */
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+  }
+  .glass-light {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+
+  /* GRADIENTS */
+  .gradient-text {
+    background: linear-gradient(135deg, #14b8a6, #06b6d4, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .gradient-bg {
+    background: linear-gradient(135deg, #14b8a6 0%, #06b6d4 50%, #8b5cf6 100%);
+  }
+  .hero-gradient {
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(20,184,166,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 20% 70%, rgba(139,92,246,0.12) 0%, transparent 60%),
+                #0b1120;
+  }
+
+  /* BLOBS */
+  .blob-shape {
+    animation: blob 8s ease-in-out infinite;
+  }
+
+  /* NAV */
+  #navbar {
+    transition: all 0.4s ease;
+  }
+  #navbar.scrolled {
+    background: rgba(11,17,32,0.9) !important;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 1px 0 rgba(20,184,166,0.2);
+  }
+  .dark #navbar.scrolled {
+    background: rgba(11,17,32,0.95) !important;
+  }
+
+  /* BUTTONS */
+  .btn-primary {
+    background: linear-gradient(135deg, #14b8a6, #06b6d4);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(20,184,166,0.35);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, #0d9488, #0891b2);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(20,184,166,0.45); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    border: 1.5px solid rgba(20,184,166,0.5);
+    color: #14b8a6;
+    padding: 13px 32px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    transition: all 0.3s ease;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover {
+    background: rgba(20,184,166,0.1);
+    border-color: #14b8a6;
+    transform: translateY(-2px);
+  }
+
+  /* HERO PARTICLES */
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(20,184,166,0.6), transparent);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* BEFORE/AFTER SLIDER */
+  .ba-container {
+    position: relative; overflow: hidden; border-radius: 20px;
+    cursor: ew-resize; user-select: none;
+  }
+  .ba-after { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; }
+  .ba-handle {
+    position: absolute; top: 0; bottom: 0; width: 4px;
+    background: white; cursor: ew-resize; z-index: 10;
+    transform: translateX(-50%);
+  }
+  .ba-handle-circle {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px; height: 44px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    font-size: 18px; color: #0d9488;
+  }
+  .ba-label {
+    position: absolute; top: 20px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    color: white; padding: 6px 14px;
+    border-radius: 100px; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .ba-before-label { left: 20px; }
+  .ba-after-label { right: 20px; }
+
+  /* TESTIMONIAL CAROUSEL */
+  .testimonial-track {
+    display: flex; gap: 24px;
+    animation: testimonialScroll 30s linear infinite;
+  }
+  .testimonial-track:hover { animation-play-state: paused; }
+  @keyframes testimonialScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* PRICING CARDS */
+  .pricing-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .pricing-card:hover { transform: translateY(-12px); }
+  .pricing-popular {
+    background: linear-gradient(145deg, #0f766e, #115e59);
+    position: relative;
+  }
+  .pricing-popular::before {
+    content: '';
+    position: absolute; inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #14b8a6, #8b5cf6);
+    z-index: -1;
+  }
+
+  /* FAQ */
+  .faq-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+  .faq-answer.open { max-height: 400px; }
+  .faq-icon { transition: transform 0.3s ease; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  /* STATS COUNTER */
+  .counter { font-variant-numeric: tabular-nums; }
+
+  /* MAP DOTS */
+  .map-dot {
+    position: absolute;
+    width: 12px; height: 12px;
+    background: #14b8a6;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 0 0 rgba(20,184,166,0.4);
+    animation: ping-dot 2s ease-in-out infinite;
+  }
+  .map-dot:hover { transform: scale(1.5); }
+  @keyframes ping-dot {
+    0% { box-shadow: 0 0 0 0 rgba(20,184,166,0.5); }
+    70% { box-shadow: 0 0 0 12px rgba(20,184,166,0); }
+    100% { box-shadow: 0 0 0 0 rgba(20,184,166,0); }
+  }
+  .map-tooltip {
+    position: absolute;
+    background: rgba(11,17,32,0.95);
+    border: 1px solid rgba(20,184,166,0.3);
+    color: white; padding: 6px 12px;
+    border-radius: 8px; font-size: 12px; font-weight: 600;
+    white-space: nowrap;
+    bottom: 20px; left: 50%; transform: translateX(-50%);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .map-dot:hover .map-tooltip { opacity: 1; }
+
+  /* STICKY CTA */
+  #sticky-cta {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  #sticky-cta.visible { transform: translateY(0); opacity: 1; }
+
+  /* SERVICE CARDS */
+  .service-card {
+    transition: all 0.4s ease;
+    position: relative; overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(20,184,166,0.08), rgba(6,182,212,0.04));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .service-card:hover::after { opacity: 1; }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(20,184,166,0.15); }
+  .service-icon-wrap {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, rgba(20,184,166,0.15), rgba(6,182,212,0.1));
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    border: 1px solid rgba(20,184,166,0.2);
+    transition: all 0.3s ease;
+  }
+  .service-card:hover .service-icon-wrap {
+    background: linear-gradient(135deg, #14b8a6, #06b6d4);
+    transform: scale(1.1) rotate(-5deg);
+  }
+
+  /* WHY US CARDS */
+  .why-card {
+    transition: all 0.4s ease;
+  }
+  .why-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.15);
+  }
+
+  /* FORM */
+  .form-field {
+    transition: all 0.3s ease;
+  }
+  .form-field:focus {
+    box-shadow: 0 0 0 3px rgba(20,184,166,0.25);
+    border-color: #14b8a6;
+  }
+
+  /* DARK MODE */
+  .dark body { background: #0b1120; color: #e2e8f0; }
+  .dark .text-slate-600 { color: #94a3b8; }
+  .dark .text-slate-700 { color: #cbd5e1; }
+  .dark .text-slate-800 { color: #e2e8f0; }
+  .dark .bg-white { background: #111827; }
+  .dark .bg-slate-50 { background: #0f172a; }
+  .dark .bg-slate-100 { background: #1e293b; }
+  .dark .border-slate-200 { border-color: #1e293b; }
+
+  /* SHIMMER BUTTON EFFECT */
+  .shimmer-btn {
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(20,184,166,0.1);
+    border: 1px solid rgba(20,184,166,0.25);
+    color: #14b8a6;
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0b1120; }
+  ::-webkit-scrollbar-thumb { background: #14b8a6; border-radius: 3px; }
+
+  /* HERO TEXT ANIMATION */
+  .hero-word { display: inline-block; opacity: 0; transform: translateY(30px); }
+
+  /* Mobile nav */
+  #mobile-menu { transition: all 0.3s ease; }
+</style>
+</head>
+<body class="font-body bg-white dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 overflow-x-hidden">
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="text-center">
+    <div class="loader-ring mx-auto mb-4"></div>
+    <p class="text-teal-400 font-mono text-sm tracking-widest">SPARKLE CLEAN PRO</p>
+  </div>
+</div>
+
+<!-- STICKY CTA -->
+<div id="sticky-cta">
+  <a href="#contact" class="btn-primary shadow-2xl group">
+    <span>✨</span>
+    <span>Get Free Quote</span>
+    <span class="shimmer-btn absolute inset-0 rounded-full"></span>
+  </a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-4 px-6 lg:px-12">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:scale-110 transition-transform">✦</div>
+      <div>
+        <span class="font-display font-bold text-xl text-white">Sparkle<span class="text-teal-400">Clean</span></span>
+        <span class="text-xs text-slate-400 block -mt-1 font-mono">PRO</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="#services" class="text-slate-300 hover:text-teal-400 transition-colors text-sm font-medium">Services</a>
+      <a href="#why-us" class="text-slate-300 hover:text-teal-400 transition-colors text-sm font-medium">Why Us</a>
+      <a href="#areas" class="text-slate-300 hover:text-teal-400 transition-colors text-sm font-medium">Areas</a>
+      <a href="#pricing" class="text-slate-300 hover:text-teal-400 transition-colors text-sm font-medium">Pricing</a>
+      <a href="#faq" class="text-slate-300 hover:text-teal-400 transition-colors text-sm font-medium">FAQ</a>
+    </div>
+
+    <div class="hidden lg:flex items-center gap-4">
+      <!-- Dark Mode Toggle -->
+      <button id="theme-toggle" class="w-10 h-10 rounded-full glass flex items-center justify-center text-slate-300 hover:text-teal-400 transition-colors" aria-label="Toggle dark mode">
+        <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        <svg id="moon-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <a href="tel:+14165551234" class="text-slate-300 text-sm font-medium hover:text-teal-400 transition-colors">(416) 555-1234</a>
+      <a href="#contact" class="btn-primary py-3 px-6 text-sm"><span>Book Now</span></a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button id="mobile-toggle" class="lg:hidden text-white p-2">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path id="hamburger" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        <path id="close-x" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="lg:hidden hidden mt-4 glass rounded-2xl p-6 mx-0">
+    <div class="flex flex-col gap-4">
+      <a href="#services" class="text-slate-200 hover:text-teal-400 transition-colors font-medium mobile-link">Services</a>
+      <a href="#why-us" class="text-slate-200 hover:text-teal-400 transition-colors font-medium mobile-link">Why Us</a>
+      <a href="#areas" class="text-slate-200 hover:text-teal-400 transition-colors font-medium mobile-link">Areas</a>
+      <a href="#pricing" class="text-slate-200 hover:text-teal-400 transition-colors font-medium mobile-link">Pricing</a>
+      <a href="#faq" class="text-slate-200 hover:text-teal-400 transition-colors font-medium mobile-link">FAQ</a>
+      <a href="#contact" class="btn-primary text-center mt-2"><span>Get Free Quote</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
+<section class="hero-gradient min-h-screen flex items-center relative overflow-hidden pt-20">
+
+  <!-- Animated blobs -->
+  <div class="blob-shape absolute top-20 right-10 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="blob-shape absolute bottom-20 left-10 w-96 h-96 bg-purple-500/8 rounded-full blur-3xl pointer-events-none" style="animation-delay:3s"></div>
+  <div class="blob-shape absolute top-1/2 left-1/2 w-64 h-64 bg-cyan-500/6 rounded-full blur-2xl pointer-events-none" style="animation-delay:1.5s"></div>
+
+  <!-- Particles -->
+  <div class="particle w-3 h-3 top-32 left-1/4" style="animation-delay:0s"></div>
+  <div class="particle w-2 h-2 top-64 right-1/3" style="animation-delay:1s"></div>
+  <div class="particle w-4 h-4 bottom-32 left-1/3" style="animation-delay:2s"></div>
+  <div class="particle w-2 h-2 top-48 right-20" style="animation-delay:0.5s"></div>
+
+  <!-- Grid lines -->
+  <div class="absolute inset-0 opacity-5 pointer-events-none"
+    style="background-image: linear-gradient(rgba(20,184,166,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(20,184,166,0.5) 1px, transparent 1px); background-size: 60px 60px;">
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-24 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Left Content -->
+      <div>
+        <div class="section-label mb-8 reveal" style="transition-delay:0.1s">
+          <span>⭐</span>
+          <span>Canada's #1 Rated Cleaning Service</span>
+        </div>
+
+        <h1 class="font-display font-black text-5xl lg:text-7xl text-white leading-[1.05] mb-6">
+          <span class="block reveal" style="transition-delay:0.2s">Your Home,</span>
+          <span class="block gradient-text reveal" style="transition-delay:0.35s">Brilliantly</span>
+          <span class="block text-white reveal" style="transition-delay:0.5s">Clean.</span>
+        </h1>
+
+        <p class="text-slate-400 text-lg lg:text-xl leading-relaxed mb-10 max-w-lg reveal" style="transition-delay:0.65s">
+          Professional, eco-friendly cleaning services across the GTA. Trusted by over 10,000 Canadian families. Fully insured, satisfaction guaranteed.
+        </p>
+
+        <div class="flex flex-wrap gap-4 mb-12 reveal" style="transition-delay:0.8s">
+          <a href="#contact" class="btn-primary text-base lg:text-lg px-8 py-4">
+            <span>✨</span>
+            <span>Get Free Quote</span>
+          </a>
+          <a href="#services" class="btn-outline text-base lg:text-lg px-8 py-4">
+            <span>View Services</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <!-- Mini trust badges -->
+        <div class="flex flex-wrap gap-6 reveal" style="transition-delay:0.95s">
+          <div class="flex items-center gap-2 text-slate-400 text-sm">
+            <span class="text-teal-400 text-xl">✓</span>
+            <span>Fully Insured</span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400 text-sm">
+            <span class="text-teal-400 text-xl">✓</span>
+            <span>Eco-Friendly</span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400 text-sm">
+            <span class="text-teal-400 text-xl">✓</span>
+            <span>100% Satisfaction</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Hero Visual Card -->
+      <div class="reveal-right" style="transition-delay:0.4s">
+        <div class="relative">
+          <!-- Main hero visual -->
+          <div class="glass rounded-3xl p-1 shadow-2xl shadow-teal-500/10" style="animation: float 6s ease-in-out infinite;">
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-[22px] overflow-hidden" style="height:420px;">
+              <!-- Simulated clean interior image -->
+              <div class="w-full h-full relative" style="background: linear-gradient(145deg, #1a3a3a 0%, #0d2626 30%, #0a1a2e 70%, #0b1120 100%);">
+                <!-- Kitchen illustration elements -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="text-center">
+                    <!-- Sparkle animation -->
+                    <div class="text-8xl mb-4" style="animation: float 4s ease-in-out infinite; filter: drop-shadow(0 0 40px rgba(20,184,166,0.5));">✨</div>
+                    <div class="text-teal-300/60 text-sm font-mono tracking-widest uppercase">Premium Clean Delivered</div>
+                  </div>
+                </div>
+                <!-- Decorative shapes -->
+                <div class="absolute top-8 left-8 w-24 h-24 border border-teal-500/20 rounded-2xl rotate-12"></div>
+                <div class="absolute bottom-8 right-8 w-16 h-16 border border-purple-500/20 rounded-xl -rotate-6"></div>
+                <div class="absolute top-1/3 right-12 w-8 h-8 bg-teal-400/20 rounded-full blur-sm"></div>
+                <div class="absolute bottom-1/3 left-12 w-12 h-12 bg-cyan-400/15 rounded-full blur-sm"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating stat cards -->
+          <div class="absolute -left-8 top-12 glass rounded-2xl px-5 py-4 shadow-xl" style="animation: float 5s ease-in-out 1s infinite;">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-teal-500/20 rounded-xl flex items-center justify-center text-xl">🏆</div>
+              <div>
+                <div class="text-white font-bold text-lg leading-none counter" data-target="10000">0</div>
+                <div class="text-slate-400 text-xs">Homes Cleaned</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute -right-8 bottom-24 glass rounded-2xl px-5 py-4 shadow-xl" style="animation: float 5s ease-in-out 2s infinite;">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-amber-500/20 rounded-xl flex items-center justify-center text-xl">⭐</div>
+              <div>
+                <div class="text-white font-bold text-lg leading-none">4.9/5</div>
+                <div class="text-slate-400 text-xs">Average Rating</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute -right-4 top-8 glass rounded-2xl px-4 py-3 shadow-xl" style="animation: float 5s ease-in-out 3s infinite;">
+            <div class="flex items-center gap-2">
+              <span class="text-green-400">●</span>
+              <span class="text-slate-300 text-xs font-medium">Available Today</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom wave -->
+  <div class="absolute bottom-0 left-0 right-0 h-20 pointer-events-none">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-full">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="rgba(248,250,252,0.03)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ TRUST STRIP ═══════════════════════════════ -->
+<section class="py-8 relative" style="background: linear-gradient(90deg, rgba(20,184,166,0.06), rgba(6,182,212,0.04), rgba(139,92,246,0.06));">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="flex items-center gap-4 reveal">
+        <div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg flex-shrink-0">🏡</div>
+        <div>
+          <div class="font-display font-bold text-2xl text-slate-800 dark:text-white"><span class="counter" data-target="10">0</span>K+</div>
+          <div class="text-slate-500 dark:text-slate-400 text-sm">Homes Cleaned</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 reveal" style="transition-delay:0.1s">
+        <div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg flex-shrink-0">⭐</div>
+        <div>
+          <div class="font-display font-bold text-2xl text-slate-800 dark:text-white"><span class="counter" data-target="500">0</span>+</div>
+          <div class="text-slate-500 dark:text-slate-400 text-sm">5-Star Reviews</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 reveal" style="transition-delay:0.2s">
+        <div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg flex-shrink-0">🛡️</div>
+        <div>
+          <div class="font-display font-bold text-2xl text-slate-800 dark:text-white">$2M</div>
+          <div class="text-slate-500 dark:text-slate-400 text-sm">Fully Insured</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 reveal" style="transition-delay:0.3s">
+        <div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg flex-shrink-0">🌿</div>
+        <div>
+          <div class="font-display font-bold text-2xl text-slate-800 dark:text-white">100%</div>
+          <div class="text-slate-500 dark:text-slate-400 text-sm">Eco-Friendly</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SERVICES ═══════════════════════════════ -->
+<section id="services" class="py-24 bg-slate-50 dark:bg-[#0f172a]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16">
+      <div class="section-label mx-auto mb-6 reveal">Our Services</div>
+      <h2 class="font-display font-bold text-4xl lg:text-6xl text-slate-800 dark:text-white mb-5 reveal" style="transition-delay:0.1s">
+        Everything Your Space<br>
+        <span class="gradient-text">Deserves</span>
+      </h2>
+      <p class="text-slate-500 dark:text-slate-400 text-lg max-w-2xl mx-auto reveal" style="transition-delay:0.2s">
+        From routine maintenance to deep transformations — we offer a full spectrum of professional cleaning services tailored to your needs.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Service cards -->
+      <div class="service-card glass-light dark:glass rounded-3xl p-8 border border-slate-200 dark:border-white/5 reveal">
+        <div class="service-icon-wrap mb-6">🏠</div>
+        <h3 class="font-display font-bold text-2xl text-slate-800 dark:text-white mb-3">House Cleaning</h3>
+        <p class="text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">Regular maintenance cleaning to keep your home spotless. Weekly, bi-weekly, or monthly schedules available.</p>
+        <div class="flex items-center gap-2 text-teal-600 dark:text-teal-400 font-semibold text-sm group cursor-pointer">
+          <span>Learn More</span>
+          <span class="group-hover:translate-x-2 transition-transform">→</span>
+        </div>
+      </div>
+
+      <div class="service-card glass-light dark:glass rounded-3xl p-8 border border-slate-200 dark:border-white/5 reveal" style="transition-delay:0.1s">
+        <div class="service-icon-wrap mb-6">🧹</div>
+        <h3 class="font-display font-bold text-2xl text-slate-800 dark:text-white mb-3">Deep Cleaning</h3>
+        <p class="text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">Thorough top-to-bottom cleaning of every corner, appliance, and surface. Perfect for spring cleaning or first-time service.</p>
+        <div class="flex items-center gap-2 text-teal-600 dark:text-teal-400 font-semibold text-sm group cursor-pointer">
+          <span>Learn More</span>
+          <span class="group-hover:translate-x-2 transition-transform">→</span>
+        </div>
+      </div>
+
+      <div class="service-card glass-light dark:glass rounded-3xl p-8 border border-slate-200 dark:border-white/5 reveal" style="transition-delay:0.2s">
+        <div class="service-icon-wrap mb-6">🏢</div>
+        <h3 class="font-display font-bold text-2xl text-slate-800 dark:text-white mb-3">Commercial Cleaning</h3>
+        <p class="text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">Professional office and commercial space cleaning. Flexible scheduling including evenings and weekends.</p>
+        <div class="flex items-center gap-2 text-teal-600 dark:text-teal-400 font-semibold text-sm group cursor-pointer">
+          <span>Learn More</span>
+          <span class="group-hover:translate-x-2 transition-transform">→</span>
+        </div>
+      </div>
+
+      <div class="service-card glass-light dark:glass rounded-3xl p-8 border border-slate-200 dark:border-white/5 reveal" style="transition-delay:0.1s">
+        <div class="service-icon-wrap mb-6">📦</div>
+        <h3 class="font-display font-bold text-2xl text-slate-800 dark:text-white mb-3">Move-In / Move-Out</h3>
+        <p class="text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">Stress-free transitions with our comprehensive move cleaning. Get your deposit back or welcome a fresh start.</p>
+        <div class="flex items-center gap-2 text-teal-600 dark:text-teal-400 font-semibold text-sm group cursor-pointer">
+          <span>Learn More</span>
+          <span class="group-hover:translate-x-2 transition-transform">→</span>
+        </div>
+      </div>
+
+      <div class="service-card glass-light dark:glass rounded-3xl p-8 border border-slate-200 dark:border-white/5 reveal" style="transition-delay:0.2s">
+        <div class="service-icon-wrap mb-6">🏨</div>
+        <h3 class="font-display font-bold text-2xl text-slate-800 dark:text-white mb-3">Airbnb Cleaning</h3>
+        <p class="text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">Maximize your ratings with hotel-quality turnovers. Quick, reliable, and synced with your booking calendar.</p>
+        <div class="flex items-center gap-2 text-teal-600 dark:text-teal-400 font-semibold text-sm group cursor-pointer">
+          <span>Learn More</span>
+          <span class="group-hover:translate-x-2 transition-transform">→</span>
+        </div>
+      </div>
+
+      <div class="service-card glass-light dark:glass rounded-3xl p-8 border border-slate-200 dark:border-white/5 reveal" style="transition-delay:0.3s">
+        <div class="service-icon-wrap mb-6">🔨</div>
+        <h3 class="font-display font-bold text-2xl text-slate-800 dark:text-white mb-3">Post-Construction</h3>
+        <p class="text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">Remove dust, debris, and construction residue. Transform your newly built or renovated space into a livable haven.</p>
+        <div class="flex items-center gap-2 text-teal-600 dark:text-teal-400 font-semibold text-sm group cursor-pointer">
+          <span>Learn More</span>
+          <span class="group-hover:translate-x-2 transition-transform">→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ BEFORE / AFTER ═══════════════════════════════ -->
+<section class="py-24 hero-gradient relative overflow-hidden">
+  <div class="max-w-5xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-14">
+      <div class="section-label mx-auto mb-6 reveal">Transformations</div>
+      <h2 class="font-display font-bold text-4xl lg:text-6xl text-white mb-4 reveal" style="transition-delay:0.1s">
+        See the <span class="gradient-text">Difference</span>
+      </h2>
+      <p class="text-slate-400 text-lg reveal" style="transition-delay:0.2s">Drag the slider to reveal our transformative results</p>
+    </div>
+
+    <div class="ba-container reveal" id="ba-slider" style="height: 400px;">
+      <!-- BEFORE (dirty kitchen) -->
+      <div class="w-full h-full" style="background: linear-gradient(135deg, #2d1b1b 0%, #3d2020 40%, #1a1010 100%);">
+        <div class="w-full h-full flex items-center justify-center relative">
+          <div class="text-center opacity-80">
+            <div class="text-7xl mb-3" style="filter: grayscale(50%) sepia(30%);">🏚️</div>
+            <p class="text-red-300/60 text-sm font-mono">Before Sparkle Clean Pro</p>
+          </div>
+          <!-- Simulated grime -->
+          <div class="absolute inset-0" style="background: repeating-linear-gradient(45deg, rgba(100,50,50,0.1) 0px, transparent 2px, transparent 20px, rgba(80,40,40,0.1) 22px);"></div>
+        </div>
+      </div>
+
+      <!-- AFTER (clean) -->
+      <div class="ba-after" id="ba-after-panel" style="width:50%;">
+        <div class="w-full h-full relative" style="background: linear-gradient(135deg, #0d2a27 0%, #0f3d37 40%, #0b2a35 100%); width:100%;">
+          <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
+            <div class="text-center">
+              <div class="text-7xl mb-3" style="filter: drop-shadow(0 0 20px rgba(20,184,166,0.6));">✨</div>
+              <p class="text-teal-300/60 text-sm font-mono">After Sparkle Clean Pro</p>
+            </div>
+          </div>
+          <div class="absolute inset-0" style="background: radial-gradient(ellipse at center, rgba(20,184,166,0.15) 0%, transparent 70%);"></div>
+        </div>
+      </div>
+
+      <!-- Handle -->
+      <div class="ba-handle" id="ba-handle" style="left:50%;">
+        <div class="ba-handle-circle">⟺</div>
+      </div>
+
+      <!-- Labels -->
+      <div class="ba-label ba-before-label">BEFORE</div>
+      <div class="ba-label ba-after-label">AFTER</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ WHY CHOOSE US ═══════════════════════════════ -->
+<section id="why-us" class="py-24 bg-white dark:bg-[#0b1120]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-2 gap-20 items-center">
+      <div>
+        <div class="section-label mb-6 reveal">Why Sparkle Clean Pro</div>
+        <h2 class="font-display font-bold text-4xl lg:text-5xl text-slate-800 dark:text-white mb-6 reveal" style="transition-delay:0.1s">
+          We Don't Just Clean—<br>
+          <span class="gradient-text">We Transform.</span>
+        </h2>
+        <p class="text-slate-500 dark:text-slate-400 text-lg leading-relaxed mb-10 reveal" style="transition-delay:0.2s">
+          Since 2016, Sparkle Clean Pro has been the GTA's premier cleaning service, combining cutting-edge techniques with genuine care for your home and the environment.
+        </p>
+
+        <div class="space-y-5 reveal" style="transition-delay:0.3s">
+          <div class="flex items-start gap-4 why-card p-4 rounded-2xl hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+            <div class="w-12 h-12 bg-teal-500/10 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🔐</div>
+            <div>
+              <h4 class="font-bold text-slate-800 dark:text-white mb-1">Background-Checked Professionals</h4>
+              <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Every cleaner undergoes rigorous background checks and professional training before entering your home.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 why-card p-4 rounded-2xl hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+            <div class="w-12 h-12 bg-teal-500/10 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">♻️</div>
+            <div>
+              <h4 class="font-bold text-slate-800 dark:text-white mb-1">Eco-Certified Products Only</h4>
+              <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">We exclusively use Health Canada-approved, biodegradable cleaning products safe for children and pets.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 why-card p-4 rounded-2xl hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+            <div class="w-12 h-12 bg-teal-500/10 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">📱</div>
+            <div>
+              <h4 class="font-bold text-slate-800 dark:text-white mb-1">Easy Online Booking & Tracking</h4>
+              <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Book in under 60 seconds. Real-time notifications and live tracking so you always know exactly what's happening.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 why-card p-4 rounded-2xl hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+            <div class="w-12 h-12 bg-teal-500/10 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">💯</div>
+            <div>
+              <h4 class="font-bold text-slate-800 dark:text-white mb-1">Happiness Guarantee</h4>
+              <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Not 100% satisfied? We'll re-clean for free within 24 hours. No questions asked, no excuses.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats grid -->
+      <div class="grid grid-cols-2 gap-6">
+        <div class="glass-light dark:glass rounded-3xl p-8 border border-slate-200 dark:border-white/5 text-center why-card reveal">
+          <div class="font-display font-black text-5xl gradient-text mb-2"><span class="counter" data-target="8">0</span></div>
+          <div class="text-slate-600 dark:text-slate-400 font-medium">Years of Excellence</div>
+        </div>
+        <div class="glass-light dark:glass rounded-3xl p-8 border border-slate-200 dark:border-white/5 text-center why-card reveal" style="transition-delay:0.15s; margin-top:24px;">
+          <div class="font-display font-black text-5xl gradient-text mb-2"><span class="counter" data-target="98">0</span>%</div>
+          <div class="text-slate-600 dark:text-slate-400 font-medium">Satisfaction Rate</div>
+        </div>
+        <div class="glass-light dark:glass rounded-3xl p-8 border border-slate-200 dark:border-white/5 text-center why-card reveal" style="transition-delay:0.1s; margin-top:-24px;">
+          <div class="font-display font-black text-5xl gradient-text mb-2"><span class="counter" data-target="45">0</span>+</div>
+          <div class="text-slate-600 dark:text-slate-400 font-medium">Trained Professionals</div>
+        </div>
+        <div class="glass-light dark:glass rounded-3xl p-8 border border-slate-200 dark:border-white/5 text-center why-card reveal" style="transition-delay:0.25s;">
+          <div class="font-display font-black text-5xl gradient-text mb-2"><span class="counter" data-target="24">0</span>/7</div>
+          <div class="text-slate-600 dark:text-slate-400 font-medium">Support Available</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SERVICE AREAS ═══════════════════════════════ -->
+<section id="areas" class="py-24 bg-slate-50 dark:bg-[#0f172a]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16">
+      <div class="section-label mx-auto mb-6 reveal">Service Areas</div>
+      <h2 class="font-display font-bold text-4xl lg:text-6xl text-slate-800 dark:text-white mb-4 reveal" style="transition-delay:0.1s">
+        Serving the <span class="gradient-text">GTA</span>
+      </h2>
+      <p class="text-slate-500 dark:text-slate-400 text-lg max-w-xl mx-auto reveal" style="transition-delay:0.2s">
+        We proudly serve Toronto and all major surrounding municipalities.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Interactive Map -->
+      <div class="reveal">
+        <div class="relative bg-gradient-to-br from-slate-800 to-slate-900 dark:from-slate-900 dark:to-[#0b1120] rounded-3xl overflow-hidden shadow-2xl border border-white/5" style="height: 380px;">
+          <!-- Ontario map outline (SVG) -->
+          <svg viewBox="0 0 500 380" class="w-full h-full opacity-20 absolute inset-0" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50,50 Q100,30 200,40 Q300,50 380,80 Q440,110 460,180 Q470,240 440,300 Q400,350 320,360 Q200,370 120,330 Q60,300 40,220 Q20,140 50,50 Z" fill="none" stroke="rgba(20,184,166,0.4)" stroke-width="1.5"/>
+            <path d="M100,80 Q150,60 250,70 Q330,80 390,120 Q430,160 430,220 Q420,280 370,320 Q280,350 180,330 Q100,300 80,230 Q60,160 100,80 Z" fill="rgba(20,184,166,0.04)" stroke="rgba(20,184,166,0.2)" stroke-width="1"/>
+          </svg>
+
+          <!-- Grid lines -->
+          <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(20,184,166,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(20,184,166,0.3) 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+          <!-- City dots (approximate GTA positions) -->
+          <div class="map-dot" style="left:50%; top:55%;">
+            <div class="map-tooltip">Toronto</div>
+          </div>
+          <div class="map-dot" style="left:38%; top:60%;">
+            <div class="map-tooltip">Mississauga</div>
+          </div>
+          <div class="map-dot" style="left:33%; top:52%;">
+            <div class="map-tooltip">Brampton</div>
+          </div>
+          <div class="map-dot" style="left:45%; top:42%;">
+            <div class="map-tooltip">Vaughan</div>
+          </div>
+          <div class="map-dot" style="left:65%; top:48%;">
+            <div class="map-tooltip">Markham</div>
+          </div>
+
+          <!-- Label -->
+          <div class="absolute top-4 left-4 font-mono text-xs text-teal-400/70 tracking-widest">ONTARIO, CANADA</div>
+          <div class="absolute bottom-4 right-4 font-mono text-xs text-slate-600">🇨🇦 GTA Coverage</div>
+        </div>
+      </div>
+
+      <!-- Area cards -->
+      <div class="space-y-4 reveal-right">
+        <div class="grid grid-cols-1 gap-4">
+          <div class="flex items-center gap-5 p-5 glass-light dark:glass rounded-2xl border border-slate-200 dark:border-white/5 hover:border-teal-400/30 transition-all group cursor-pointer why-card">
+            <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg">TO</div>
+            <div class="flex-1">
+              <h4 class="font-bold text-slate-800 dark:text-white">Toronto</h4>
+              <p class="text-slate-500 dark:text-slate-400 text-sm">All neighbourhoods · Downtown to Etobicoke</p>
+            </div>
+            <span class="text-teal-500 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+          </div>
+          <div class="flex items-center gap-5 p-5 glass-light dark:glass rounded-2xl border border-slate-200 dark:border-white/5 hover:border-teal-400/30 transition-all group cursor-pointer why-card">
+            <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg">MS</div>
+            <div class="flex-1">
+              <h4 class="font-bold text-slate-800 dark:text-white">Mississauga</h4>
+              <p class="text-slate-500 dark:text-slate-400 text-sm">Port Credit · Streetsville · Meadowvale</p>
+            </div>
+            <span class="text-teal-500 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+          </div>
+          <div class="flex items-center gap-5 p-5 glass-light dark:glass rounded-2xl border border-slate-200 dark:border-white/5 hover:border-teal-400/30 transition-all group cursor-pointer why-card">
+            <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg">BR</div>
+            <div class="flex-1">
+              <h4 class="font-bold text-slate-800 dark:text-white">Brampton</h4>
+              <p class="text-slate-500 dark:text-slate-400 text-sm">Springdale · Bramalea · Heart Lake</p>
+            </div>
+            <span class="text-teal-500 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+          </div>
+          <div class="flex items-center gap-5 p-5 glass-light dark:glass rounded-2xl border border-slate-200 dark:border-white/5 hover:border-teal-400/30 transition-all group cursor-pointer why-card">
+            <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg">VG</div>
+            <div class="flex-1">
+              <h4 class="font-bold text-slate-800 dark:text-white">Vaughan</h4>
+              <p class="text-slate-500 dark:text-slate-400 text-sm">Woodbridge · Maple · Thornhill</p>
+            </div>
+            <span class="text-teal-500 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+          </div>
+          <div class="flex items-center gap-5 p-5 glass-light dark:glass rounded-2xl border border-slate-200 dark:border-white/5 hover:border-teal-400/30 transition-all group cursor-pointer why-card">
+            <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg">MK</div>
+            <div class="flex-1">
+              <h4 class="font-bold text-slate-800 dark:text-white">Markham</h4>
+              <p class="text-slate-500 dark:text-slate-400 text-sm">Unionville · Cornell · Milliken Mills</p>
+            </div>
+            <span class="text-teal-500 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ TESTIMONIALS ═══════════════════════════════ -->
+<section class="py-24 bg-white dark:bg-[#0b1120] overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 mb-14">
+    <div class="text-center">
+      <div class="section-label mx-auto mb-6 reveal">Testimonials</div>
+      <h2 class="font-display font-bold text-4xl lg:text-6xl text-slate-800 dark:text-white reveal" style="transition-delay:0.1s">
+        What Our Clients <span class="gradient-text">Say</span>
+      </h2>
+    </div>
+  </div>
+
+  <div class="overflow-hidden">
+    <div class="testimonial-track py-4" id="testimonial-track">
+      <!-- Cards (duplicated for infinite scroll) -->
+      <!-- Set 1 -->
+      <div class="flex-shrink-0 w-80 glass-light dark:glass rounded-3xl p-7 border border-slate-200 dark:border-white/5">
+        <div class="flex text-amber-400 mb-4 text-lg">★★★★★</div>
+        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">"Absolutely incredible service! My condo has never looked this good. They got every corner, inside every appliance — truly thorough."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center text-white font-bold">SL</div>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-white text-sm">Sarah L.</div>
+            <div class="text-slate-400 text-xs">Toronto, ON</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-shrink-0 w-80 glass-light dark:glass rounded-3xl p-7 border border-slate-200 dark:border-white/5">
+        <div class="flex text-amber-400 mb-4 text-lg">★★★★★</div>
+        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">"We've been using Sparkle Clean Pro for our Airbnb for 2 years. They're always on time, professional, and our guests rave about the cleanliness."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center text-white font-bold">MK</div>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-white text-sm">Michael K.</div>
+            <div class="text-slate-400 text-xs">Mississauga, ON</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-shrink-0 w-80 glass-light dark:glass rounded-3xl p-7 border border-slate-200 dark:border-white/5">
+        <div class="flex text-amber-400 mb-4 text-lg">★★★★★</div>
+        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">"The move-out cleaning saved us completely. Got our full deposit back. The team was fast, thorough, and even cleaned inside the oven!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center text-white font-bold">AP</div>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-white text-sm">Aisha P.</div>
+            <div class="text-slate-400 text-xs">Brampton, ON</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-shrink-0 w-80 glass-light dark:glass rounded-3xl p-7 border border-slate-200 dark:border-white/5">
+        <div class="flex text-amber-400 mb-4 text-lg">★★★★★</div>
+        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">"Very professional office team! Easy booking, showed up on time, wore gloves and booties. The eco-products are a huge plus for our family with young kids."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center text-white font-bold">JT</div>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-white text-sm">James T.</div>
+            <div class="text-slate-400 text-xs">Vaughan, ON</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-shrink-0 w-80 glass-light dark:glass rounded-3xl p-7 border border-slate-200 dark:border-white/5">
+        <div class="flex text-amber-400 mb-4 text-lg">★★★★★</div>
+        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">"We hired them for post-renovation cleanup — what a difference! Removed all the construction dust and debris. Our new home feels truly move-in ready."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center text-white font-bold">RC</div>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-white text-sm">Riya C.</div>
+            <div class="text-slate-400 text-xs">Markham, ON</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-shrink-0 w-80 glass-light dark:glass rounded-3xl p-7 border border-slate-200 dark:border-white/5">
+        <div class="flex text-amber-400 mb-4 text-lg">★★★★★</div>
+        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">"The bi-weekly service has genuinely improved our quality of life. Coming home to a clean house every other Friday is a luxury worth every penny."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center text-white font-bold">DM</div>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-white text-sm">David M.</div>
+            <div class="text-slate-400 text-xs">Toronto, ON</div>
+          </div>
+        </div>
+      </div>
+      <!-- Set 2 (duplicate for seamless scroll) -->
+      <div class="flex-shrink-0 w-80 glass-light dark:glass rounded-3xl p-7 border border-slate-200 dark:border-white/5">
+        <div class="flex text-amber-400 mb-4 text-lg">★★★★★</div>
+        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">"Absolutely incredible service! My condo has never looked this good. They got every corner, inside every appliance — truly thorough."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center text-white font-bold">SL</div>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-white text-sm">Sarah L.</div>
+            <div class="text-slate-400 text-xs">Toronto, ON</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-shrink-0 w-80 glass-light dark:glass rounded-3xl p-7 border border-slate-200 dark:border-white/5">
+        <div class="flex text-amber-400 mb-4 text-lg">★★★★★</div>
+        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">"We've been using Sparkle Clean Pro for our Airbnb for 2 years. They're always on time, professional, and our guests rave about the cleanliness."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center text-white font-bold">MK</div>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-white text-sm">Michael K.</div>
+            <div class="text-slate-400 text-xs">Mississauga, ON</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-shrink-0 w-80 glass-light dark:glass rounded-3xl p-7 border border-slate-200 dark:border-white/5">
+        <div class="flex text-amber-400 mb-4 text-lg">★★★★★</div>
+        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">"The move-out cleaning saved us completely. Got our full deposit back. The team was fast, thorough, and even cleaned inside the oven!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center text-white font-bold">AP</div>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-white text-sm">Aisha P.</div>
+            <div class="text-slate-400 text-xs">Brampton, ON</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-shrink-0 w-80 glass-light dark:glass rounded-3xl p-7 border border-slate-200 dark:border-white/5">
+        <div class="flex text-amber-400 mb-4 text-lg">★★★★★</div>
+        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">"Very professional office team! Easy booking, showed up on time, wore gloves and booties. The eco-products are a huge plus for our family with young kids."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center text-white font-bold">JT</div>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-white text-sm">James T.</div>
+            <div class="text-slate-400 text-xs">Vaughan, ON</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-shrink-0 w-80 glass-light dark:glass rounded-3xl p-7 border border-slate-200 dark:border-white/5">
+        <div class="flex text-amber-400 mb-4 text-lg">★★★★★</div>
+        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">"We hired them for post-renovation cleanup — what a difference! Removed all the construction dust and debris. Our new home feels truly move-in ready."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center text-white font-bold">RC</div>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-white text-sm">Riya C.</div>
+            <div class="text-slate-400 text-xs">Markham, ON</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-shrink-0 w-80 glass-light dark:glass rounded-3xl p-7 border border-slate-200 dark:border-white/5">
+        <div class="flex text-amber-400 mb-4 text-lg">★★★★★</div>
+        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">"The bi-weekly service has genuinely improved our quality of life. Coming home to a clean house every other Friday is a luxury worth every penny."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center text-white font-bold">DM</div>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-white text-sm">David M.</div>
+            <div class="text-slate-400 text-xs">Toronto, ON</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ PRICING ═══════════════════════════════ -->
+<section id="pricing" class="py-24 bg-slate-50 dark:bg-[#0f172a]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16">
+      <div class="section-label mx-auto mb-6 reveal">Transparent Pricing</div>
+      <h2 class="font-display font-bold text-4xl lg:text-6xl text-slate-800 dark:text-white mb-5 reveal" style="transition-delay:0.1s">
+        Simple, <span class="gradient-text">Honest</span> Prices
+      </h2>
+      <p class="text-slate-500 dark:text-slate-400 text-lg max-w-2xl mx-auto reveal" style="transition-delay:0.2s">
+        No hidden fees. No surprise charges. All prices include supplies, equipment, and a happiness guarantee.
+      </p>
+
+      <!-- Frequency toggle -->
+      <div class="inline-flex items-center gap-2 mt-8 glass-light dark:glass p-1.5 rounded-full border border-slate-200 dark:border-white/10 reveal" style="transition-delay:0.3s">
+        <button id="monthly-btn" class="px-6 py-2.5 rounded-full text-sm font-semibold transition-all gradient-bg text-white shadow-md">Monthly</button>
+        <button id="onetime-btn" class="px-6 py-2.5 rounded-full text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white">One-Time</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+
+      <!-- Basic -->
+      <div class="pricing-card glass-light dark:glass rounded-3xl p-8 border border-slate-200 dark:border-white/5 reveal">
+        <div class="text-2xl mb-3">🌱</div>
+        <h3 class="font-display font-bold text-2xl text-slate-800 dark:text-white mb-1">Basic</h3>
+        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Perfect for small condos & apartments</p>
+        <div class="mb-8">
+          <span class="font-display font-black text-5xl text-slate-800 dark:text-white price-val" data-monthly="129" data-onetime="169">$129</span>
+          <span class="text-slate-400 text-sm">/clean</span>
+          <div class="text-teal-600 dark:text-teal-400 text-xs font-semibold mt-1">CAD + HST</div>
+        </div>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-slate-600 dark:text-slate-300 text-sm"><span class="text-teal-500">✓</span> Up to 2 bedrooms</li>
+          <li class="flex items-center gap-3 text-slate-600 dark:text-slate-300 text-sm"><span class="text-teal-500">✓</span> 1 bathroom</li>
+          <li class="flex items-center gap-3 text-slate-600 dark:text-slate-300 text-sm"><span class="text-teal-500">✓</span> Kitchen & living areas</li>
+          <li class="flex items-center gap-3 text-slate-600 dark:text-slate-300 text-sm"><span class="text-teal-500">✓</span> Eco-friendly products</li>
+          <li class="flex items-center gap-3 text-slate-400 text-sm"><span class="text-slate-300">✗</span> Inside appliances</li>
+          <li class="flex items-center gap-3 text-slate-400 text-sm"><span class="text-slate-300">✗</span> Window cleaning</li>
+        </ul>
+        <a href="#contact" class="btn-outline w-full justify-center">Book Basic</a>
+      </div>
+
+      <!-- Standard / Popular -->
+      <div class="pricing-card pricing-popular rounded-3xl p-8 reveal" style="transition-delay:0.1s;">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+          <span class="gradient-bg text-white text-xs font-bold px-5 py-1.5 rounded-full shadow-lg uppercase tracking-widest">Most Popular</span>
+        </div>
+        <div class="text-2xl mb-3">✨</div>
+        <h3 class="font-display font-bold text-2xl text-white mb-1">Standard</h3>
+        <p class="text-teal-200/70 text-sm mb-6">Ideal for family homes</p>
+        <div class="mb-8">
+          <span class="font-display font-black text-5xl text-white price-val" data-monthly="199" data-onetime="249">$199</span>
+          <span class="text-teal-200/70 text-sm">/clean</span>
+          <div class="text-teal-300 text-xs font-semibold mt-1">CAD + HST</div>
+        </div>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-teal-100 text-sm"><span class="text-teal-300">✓</span> Up to 4 bedrooms</li>
+          <li class="flex items-center gap-3 text-teal-100 text-sm"><span class="text-teal-300">✓</span> Up to 2 bathrooms</li>
+          <li class="flex items-center gap-3 text-teal-100 text-sm"><span class="text-teal-300">✓</span> Kitchen & all living areas</li>
+          <li class="flex items-center gap-3 text-teal-100 text-sm"><span class="text-teal-300">✓</span> Inside oven & fridge</li>
+          <li class="flex items-center gap-3 text-teal-100 text-sm"><span class="text-teal-300">✓</span> Eco-friendly products</li>
+          <li class="flex items-center gap-3 text-teal-200/50 text-sm"><span class="text-teal-200/30">✗</span> Window cleaning</li>
+        </ul>
+        <a href="#contact" class="btn-primary w-full justify-center shadow-2xl"><span>Book Standard</span></a>
+      </div>
+
+      <!-- Premium -->
+      <div class="pricing-card glass-light dark:glass rounded-3xl p-8 border border-slate-200 dark:border-white/5 reveal" style="transition-delay:0.2s;">
+        <div class="text-2xl mb-3">👑</div>
+        <h3 class="font-display font-bold text-2xl text-slate-800 dark:text-white mb-1">Premium</h3>
+        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">The complete luxury experience</p>
+        <div class="mb-8">
+          <span class="font-display font-black text-5xl text-slate-800 dark:text-white price-val" data-monthly="299" data-onetime="379">$299</span>
+          <span class="text-slate-400 text-sm">/clean</span>
+          <div class="text-teal-600 dark:text-teal-400 text-xs font-semibold mt-1">CAD + HST</div>
+        </div>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-slate-600 dark:text-slate-300 text-sm"><span class="text-teal-500">✓</span> Unlimited bedrooms</li>
+          <li class="flex items-center gap-3 text-slate-600 dark:text-slate-300 text-sm"><span class="text-teal-500">✓</span> All bathrooms</li>
+          <li class="flex items-center gap-3 text-slate-600 dark:text-slate-300 text-sm"><span class="text-teal-500">✓</span> All rooms & areas</li>
+          <li class="flex items-center gap-3 text-slate-600 dark:text-slate-300 text-sm"><span class="text-teal-500">✓</span> All appliances inside & out</li>
+          <li class="flex items-center gap-3 text-slate-600 dark:text-slate-300 text-sm"><span class="text-teal-500">✓</span> Window cleaning</li>
+          <li class="flex items-center gap-3 text-slate-600 dark:text-slate-300 text-sm"><span class="text-teal-500">✓</span> Laundry & organization</li>
+        </ul>
+        <a href="#contact" class="btn-outline w-full justify-center">Book Premium</a>
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <p class="text-center text-slate-400 dark:text-slate-500 text-sm mt-10 reveal">
+      All prices are starting rates. Final quote based on property size & condition. Free on-site assessment available.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FAQ ═══════════════════════════════ -->
+<section id="faq" class="py-24 bg-white dark:bg-[#0b1120]">
+  <div class="max-w-3xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16">
+      <div class="section-label mx-auto mb-6 reveal">FAQ</div>
+      <h2 class="font-display font-bold text-4xl lg:text-5xl text-slate-800 dark:text-white reveal" style="transition-delay:0.1s">
+        Common <span class="gradient-text">Questions</span>
+      </h2>
+    </div>
+
+    <div class="space-y-4" id="faq-container">
+      <div class="faq-item glass-light dark:glass rounded-2xl border border-slate-200 dark:border-white/5 overflow-hidden reveal">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-slate-50 dark:hover:bg-white/3 transition-colors">
+          <span class="font-semibold text-slate-800 dark:text-white">Do I need to be home during the cleaning?</span>
+          <span class="faq-icon text-teal-500 text-2xl font-light ml-4">+</span>
+        </button>
+        <div class="faq-answer">
+          <p class="px-6 pb-6 text-slate-500 dark:text-slate-400 leading-relaxed">No! Most of our clients aren't home during their cleaning. Many leave us a key or use a lockbox. You'll receive a notification when we arrive and when we're done. All staff are background-checked and fully insured.</p>
+        </div>
+      </div>
+
+      <div class="faq-item glass-light dark:glass rounded-2xl border border-slate-200 dark:border-white/5 overflow-hidden reveal" style="transition-delay:0.1s;">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-slate-50 dark:hover:bg-white/3 transition-colors">
+          <span class="font-semibold text-slate-800 dark:text-white">What products do you use? Are they safe for pets and kids?</span>
+          <span class="faq-icon text-teal-500 text-2xl font-light ml-4">+</span>
+        </button>
+        <div class="faq-answer">
+          <p class="px-6 pb-6 text-slate-500 dark:text-slate-400 leading-relaxed">We exclusively use Health Canada-certified, biodegradable, non-toxic cleaning products. They're 100% safe for children, pets, and allergy sufferers. We can also accommodate scent-free cleaning upon request.</p>
+        </div>
+      </div>
+
+      <div class="faq-item glass-light dark:glass rounded-2xl border border-slate-200 dark:border-white/5 overflow-hidden reveal" style="transition-delay:0.2s;">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-slate-50 dark:hover:bg-white/3 transition-colors">
+          <span class="font-semibold text-slate-800 dark:text-white">What is your cancellation policy?</span>
+          <span class="faq-icon text-teal-500 text-2xl font-light ml-4">+</span>
+        </button>
+        <div class="faq-answer">
+          <p class="px-6 pb-6 text-slate-500 dark:text-slate-400 leading-relaxed">We require 24-hour notice for cancellations. Cancellations with less than 24 hours notice may incur a $50 fee. We understand life happens — we'll always work with you to reschedule at no extra cost.</p>
+        </div>
+      </div>
+
+      <div class="faq-item glass-light dark:glass rounded-2xl border border-slate-200 dark:border-white/5 overflow-hidden reveal" style="transition-delay:0.3s;">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-slate-50 dark:hover:bg-white/3 transition-colors">
+          <span class="font-semibold text-slate-800 dark:text-white">Are you insured? What happens if something is damaged?</span>
+          <span class="faq-icon text-teal-500 text-2xl font-light ml-4">+</span>
+        </button>
+        <div class="faq-answer">
+          <p class="px-6 pb-6 text-slate-500 dark:text-slate-400 leading-relaxed">Yes — we carry $2 million in general liability insurance. In the unlikely event of damage, please notify us within 24 hours. We'll assess the situation and work with our insurance to resolve it promptly and fairly.</p>
+        </div>
+      </div>
+
+      <div class="faq-item glass-light dark:glass rounded-2xl border border-slate-200 dark:border-white/5 overflow-hidden reveal" style="transition-delay:0.4s;">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-slate-50 dark:hover:bg-white/3 transition-colors">
+          <span class="font-semibold text-slate-800 dark:text-white">Do you bring your own supplies and equipment?</span>
+          <span class="faq-icon text-teal-500 text-2xl font-light ml-4">+</span>
+        </button>
+        <div class="faq-answer">
+          <p class="px-6 pb-6 text-slate-500 dark:text-slate-400 leading-relaxed">Yes! Our teams arrive fully equipped with professional-grade vacuums, microfibre cloths, mops, and all eco-certified cleaning solutions. You don't need to provide anything. If you prefer we use your specific products, just let us know.</p>
+        </div>
+      </div>
+
+      <div class="faq-item glass-light dark:glass rounded-2xl border border-slate-200 dark:border-white/5 overflow-hidden reveal" style="transition-delay:0.5s;">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-slate-50 dark:hover:bg-white/3 transition-colors">
+          <span class="font-semibold text-slate-800 dark:text-white">How quickly can you book a cleaning?</span>
+          <span class="faq-icon text-teal-500 text-2xl font-light ml-4">+</span>
+        </button>
+        <div class="faq-answer">
+          <p class="px-6 pb-6 text-slate-500 dark:text-slate-400 leading-relaxed">We often have same-day or next-day availability! Book online in under 60 seconds or call us at (416) 555-1234. For recurring service, we'll match you with the same cleaner each visit for consistency.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ CONTACT FORM ═══════════════════════════════ -->
+<section id="contact" class="py-24 hero-gradient relative overflow-hidden">
+  <div class="blob-shape absolute top-10 right-10 w-72 h-72 bg-teal-500/8 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="blob-shape absolute bottom-10 left-10 w-96 h-96 bg-purple-500/6 rounded-full blur-3xl pointer-events-none" style="animation-delay:3s;"></div>
+
+  <div class="max-w-4xl mx-auto px-6 lg:px-12 relative z-10">
+    <div class="text-center mb-14">
+      <div class="section-label mx-auto mb-6 reveal">Free Quote</div>
+      <h2 class="font-display font-bold text-4xl lg:text-6xl text-white mb-4 reveal" style="transition-delay:0.1s">
+        Get Your Free<br>
+        <span class="gradient-text">Instant Quote</span>
+      </h2>
+      <p class="text-slate-400 text-lg reveal" style="transition-delay:0.2s">Fill out the form below and we'll respond within 2 hours. No obligations.</p>
+    </div>
+
+    <div class="glass rounded-3xl p-8 lg:p-12 border border-white/10 reveal" style="transition-delay:0.3s;">
+      <form id="quote-form" class="grid grid-cols-1 md:grid-cols-2 gap-6" onsubmit="handleFormSubmit(event)">
+
+        <div>
+          <label class="block text-slate-300 text-sm font-medium mb-2">Full Name *</label>
+          <input type="text" required placeholder="Jane Smith" class="form-field w-full px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none text-sm"/>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 text-sm font-medium mb-2">Email Address *</label>
+          <input type="email" required placeholder="jane@example.com" class="form-field w-full px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none text-sm"/>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 text-sm font-medium mb-2">Phone Number *</label>
+          <input type="tel" required placeholder="(416) 555-0000" class="form-field w-full px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none text-sm"/>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 text-sm font-medium mb-2">Property Type *</label>
+          <select required class="form-field w-full px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none text-sm appearance-none" style="background-color: rgba(255,255,255,0.05);">
+            <option value="" disabled selected class="bg-slate-800">Select property type</option>
+            <option value="apartment" class="bg-slate-800">Apartment / Condo</option>
+            <option value="house" class="bg-slate-800">House</option>
+            <option value="townhouse" class="bg-slate-800">Townhouse</option>
+            <option value="commercial" class="bg-slate-800">Commercial / Office</option>
+            <option value="airbnb" class="bg-slate-800">Airbnb / Short-term Rental</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 text-sm font-medium mb-2">Service Required *</label>
+          <select required class="form-field w-full px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none text-sm appearance-none" style="background-color: rgba(255,255,255,0.05);">
+            <option value="" disabled selected class="bg-slate-800">Select a service</option>
+            <option value="regular" class="bg-slate-800">Regular House Cleaning</option>
+            <option value="deep" class="bg-slate-800">Deep Cleaning</option>
+            <option value="move" class="bg-slate-800">Move-In / Move-Out</option>
+            <option value="commercial" class="bg-slate-800">Commercial Cleaning</option>
+            <option value="airbnb" class="bg-slate-800">Airbnb Cleaning</option>
+            <option value="post-construction" class="bg-slate-800">Post-Construction</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 text-sm font-medium mb-2">Preferred Date</label>
+          <input type="date" class="form-field w-full px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none text-sm" style="color-scheme: dark;"/>
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-slate-300 text-sm font-medium mb-2">Additional Notes</label>
+          <textarea rows="3" placeholder="Any specific requests, access instructions, or details about your space..." class="form-field w-full px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none text-sm resize-none"></textarea>
+        </div>
+
+        <div class="md:col-span-2">
+          <button type="submit" class="btn-primary w-full justify-center text-base py-4 text-lg shadow-2xl">
+            <span>✨</span>
+            <span>Send My Free Quote Request</span>
+          </button>
+          <p class="text-slate-500 text-xs text-center mt-3">🔒 Your information is secure. We respond within 2 hours.</p>
+        </div>
+      </form>
+
+      <!-- Success message (hidden) -->
+      <div id="form-success" class="hidden text-center py-12">
+        <div class="text-7xl mb-6">🎉</div>
+        <h3 class="font-display font-bold text-3xl text-white mb-3">Quote Request Sent!</h3>
+        <p class="text-slate-400 text-lg">We'll be in touch within 2 hours with your personalized quote.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer class="bg-[#070d1a] text-slate-400 pt-20 pb-8">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+
+      <!-- Brand -->
+      <div class="lg:col-span-2">
+        <a href="#" class="flex items-center gap-3 mb-5 group w-fit">
+          <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg">✦</div>
+          <div>
+            <span class="font-display font-bold text-xl text-white">Sparkle<span class="text-teal-400">Clean</span></span>
+            <span class="text-xs text-slate-500 block -mt-1 font-mono">PRO</span>
+          </div>
+        </a>
+        <p class="text-slate-500 leading-relaxed mb-6 max-w-xs">
+          Toronto's most trusted professional cleaning service since 2016. Eco-friendly, fully insured, satisfaction guaranteed.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="w-10 h-10 glass rounded-xl flex items-center justify-center hover:border-teal-400/40 transition-colors hover:text-teal-400 text-slate-400">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" class="w-10 h-10 glass rounded-xl flex items-center justify-center hover:border-teal-400/40 transition-colors hover:text-teal-400 text-slate-400">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="w-10 h-10 glass rounded-xl flex items-center justify-center hover:border-teal-400/40 transition-colors hover:text-teal-400 text-slate-400">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 class="text-white font-semibold mb-5">Services</h4>
+        <ul class="space-y-3">
+          <li><a href="#" class="hover:text-teal-400 transition-colors text-sm">House Cleaning</a></li>
+          <li><a href="#" class="hover:text-teal-400 transition-colors text-sm">Deep Cleaning</a></li>
+          <li><a href="#" class="hover:text-teal-400 transition-colors text-sm">Commercial Cleaning</a></li>
+          <li><a href="#" class="hover:text-teal-400 transition-colors text-sm">Move-In / Move-Out</a></li>
+          <li><a href="#" class="hover:text-teal-400 transition-colors text-sm">Airbnb Cleaning</a></li>
+          <li><a href="#" class="hover:text-teal-400 transition-colors text-sm">Post-Construction</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="text-white font-semibold mb-5">Contact</h4>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-2 text-sm">
+            <span class="text-teal-400 mt-0.5">📍</span>
+            <span>123 Bay Street, Suite 400<br>Toronto, ON M5H 2R4</span>
+          </li>
+          <li class="flex items-center gap-2 text-sm">
+            <span class="text-teal-400">📞</span>
+            <a href="tel:+14165551234" class="hover:text-teal-400 transition-colors">(416) 555-1234</a>
+          </li>
+          <li class="flex items-center gap-2 text-sm">
+            <span class="text-teal-400">✉️</span>
+            <a href="mailto:hello@sparklecleanpro.ca" class="hover:text-teal-400 transition-colors">hello@sparklecleanpro.ca</a>
+          </li>
+          <li class="flex items-center gap-2 text-sm">
+            <span class="text-teal-400">🕐</span>
+            <span>Mon–Sat: 7am–8pm<br>Sun: 9am–5pm</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-slate-600 text-sm">© 2024 Sparkle Clean Pro. All rights reserved. Serving the Greater Toronto Area.</p>
+      <div class="flex gap-6 text-sm">
+        <a href="#" class="hover:text-teal-400 transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-teal-400 transition-colors">Terms of Service</a>
+        <a href="#" class="hover:text-teal-400 transition-colors">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════ SCRIPTS ═══════════════════════════════ -->
+<script>
+// DARK MODE (default dark)
+document.documentElement.classList.add('dark');
+const themeToggle = document.getElementById('theme-toggle');
+const sunIcon = document.getElementById('sun-icon');
+const moonIcon = document.getElementById('moon-icon');
+let isDark = true;
+
+themeToggle.addEventListener('click', () => {
+  isDark = !isDark;
+  document.documentElement.classList.toggle('dark', isDark);
+  sunIcon.classList.toggle('hidden', !isDark);
+  moonIcon.classList.toggle('hidden', isDark);
+});
+
+// LOADER
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+    triggerHeroAnimations();
+  }, 800);
+});
+
+function triggerHeroAnimations() {
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), i * 50);
+  });
+}
+
+// SCROLL REVEAL
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+  revealObserver.observe(el);
+});
+
+// NAVBAR SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// STICKY CTA
+const stickyCta = document.getElementById('sticky-cta');
+window.addEventListener('scroll', () => {
+  stickyCta.classList.toggle('visible', window.scrollY > 600);
+});
+
+// MOBILE MENU
+const mobileToggle = document.getElementById('mobile-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+const hamburger = document.getElementById('hamburger');
+const closeX = document.getElementById('close-x');
+let menuOpen = false;
+
+mobileToggle.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('hidden', !menuOpen);
+  hamburger.classList.toggle('hidden', menuOpen);
+  closeX.classList.toggle('hidden', !menuOpen);
+});
+
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    menuOpen = false;
+    mobileMenu.classList.add('hidden');
+    hamburger.classList.remove('hidden');
+    closeX.classList.add('hidden');
+  });
+});
+
+// ANIMATED COUNTERS
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.counted) {
+      entry.target.dataset.counted = true;
+      animateCounter(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const duration = 2000;
+  const step = target / (duration / 16);
+  let current = 0;
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.floor(current).toLocaleString();
+    if (current >= target) clearInterval(timer);
+  }, 16);
+}
+
+// BEFORE / AFTER SLIDER
+const slider = document.getElementById('ba-slider');
+const handle = document.getElementById('ba-handle');
+const afterPanel = document.getElementById('ba-after-panel');
+let dragging = false;
+
+function setSliderPos(x) {
+  const rect = slider.getBoundingClientRect();
+  let pct = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+  handle.style.left = (pct * 100) + '%';
+  afterPanel.style.width = (pct * 100) + '%';
+}
+
+handle.addEventListener('mousedown', () => dragging = true);
+handle.addEventListener('touchstart', () => dragging = true, { passive: true });
+window.addEventListener('mouseup', () => dragging = false);
+window.addEventListener('touchend', () => dragging = false);
+window.addEventListener('mousemove', e => { if (dragging) setSliderPos(e.clientX); });
+window.addEventListener('touchmove', e => { if (dragging && e.touches[0]) setSliderPos(e.touches[0].clientX); }, { passive: true });
+slider.addEventListener('click', e => setSliderPos(e.clientX));
+
+// FAQ ACCORDION
+document.querySelectorAll('.faq-trigger').forEach(trigger => {
+  trigger.addEventListener('click', () => {
+    const item = trigger.closest('.faq-item');
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-answer').classList.remove('open');
+    });
+
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.classList.add('open');
+    }
+  });
+});
+
+// PRICING TOGGLE
+const monthlyBtn = document.getElementById('monthly-btn');
+const onetimeBtn = document.getElementById('onetime-btn');
+
+monthlyBtn.addEventListener('click', () => {
+  monthlyBtn.classList.add('gradient-bg', 'text-white', 'shadow-md');
+  monthlyBtn.classList.remove('text-slate-600', 'dark:text-slate-400');
+  onetimeBtn.classList.remove('gradient-bg', 'text-white', 'shadow-md');
+  onetimeBtn.classList.add('text-slate-600', 'dark:text-slate-400');
+  document.querySelectorAll('.price-val').forEach(el => {
+    el.textContent = '$' + el.dataset.monthly;
+  });
+});
+
+onetimeBtn.addEventListener('click', () => {
+  onetimeBtn.classList.add('gradient-bg', 'text-white', 'shadow-md');
+  onetimeBtn.classList.remove('text-slate-600', 'dark:text-slate-400');
+  monthlyBtn.classList.remove('gradient-bg', 'text-white', 'shadow-md');
+  monthlyBtn.classList.add('text-slate-600', 'dark:text-slate-400');
+  document.querySelectorAll('.price-val').forEach(el => {
+    el.textContent = '$' + el.dataset.onetime;
+  });
+});
+
+// FORM SUBMIT
+function handleFormSubmit(e) {
+  e.preventDefault();
+  document.getElementById('quote-form').style.display = 'none';
+  document.getElementById('form-success').classList.remove('hidden');
+}
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
